@@ -7,9 +7,7 @@ from app.services.ai_service import AIService, get_ai_service
 
 router = APIRouter(prefix="/v1/tickets", tags=["Tickets"])
 
-STATUS_422 = getattr(
-    status, "HTTP_422_UNPROCESSABLE_CONTENT", 422
-)
+STATUS_422 = getattr(status, "HTTP_422_UNPROCESSABLE_CONTENT", 422)
 
 
 @router.post(

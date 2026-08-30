@@ -1,8 +1,8 @@
 """Main FastAPI application entrypoint."""
 
+import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
-import logging
 
 from fastapi import FastAPI, Request, status
 from fastapi.exceptions import RequestValidationError
@@ -16,9 +16,7 @@ from app.config import get_settings
 from app.schemas.ticket import ErrorResponse
 from app.services.ai_service import AIServiceUnavailableException
 
-STATUS_422 = getattr(
-    status, "HTTP_422_UNPROCESSABLE_CONTENT", 422
-)
+STATUS_422 = getattr(status, "HTTP_422_UNPROCESSABLE_CONTENT", 422)
 
 # Configure logging
 logging.basicConfig(
