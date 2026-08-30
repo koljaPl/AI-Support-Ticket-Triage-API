@@ -1,0 +1,4 @@
+{
+  "subject": "CRITICAL: Single Sign-On outage locking out all 2,000 employees globally",
+  "message": "URGENT OUTAGE: Our Okta SAML SSO integration has completely stopped working across our entire organization as of 10 minutes ago. Every user attempting to log into the production platform is met with 'SAML Assertion Signature Verification Failed'. Our entire global customer success and sales operations are completely paralyzed during month-end close. We need an on-call engineer escalated immediately to check certificate expiration on your identity proxy.\n\nEscalation contact: Alex Rivera, VP of Infrastructure (+1-555-019-2831)"
+}

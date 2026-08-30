@@ -1,0 +1,4 @@
+{
+  "subject": "Production Webhook endpoint returning HTTP 500 on customer.created events",
+  "message": "Hello,\n\nSince 14:00 UTC today, all webhook deliveries from your API for event type 'customer.created' to our server endpoint (https://api.partner.io/v2/webhooks/incoming) are failing with 500 Internal Server Error. Other events like 'invoice.paid' are arriving normally. Here is a sample delivery ID from our logs: del_92a83fbc10. Is there a known degradation or payload schema change?\n\nBest regards,\nDavid Chen\nSenior Backend Engineer"
+}
