@@ -1,8 +1,8 @@
 """Main FastAPI application entrypoint."""
 
-import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+import logging
 
 from fastapi import FastAPI, Request, status
 from fastapi.exceptions import RequestValidationError
@@ -15,6 +15,10 @@ from app.api.tickets import router as tickets_router
 from app.config import get_settings
 from app.schemas.ticket import ErrorResponse
 from app.services.ai_service import AIServiceUnavailableException
+
+STATUS_422 = getattr(
+    status, "HTTP_422_UNPROCESSABLE_CONTENT", 422
+)
 
 # Configure logging
 logging.basicConfig(
@@ -88,7 +92,7 @@ def create_app() -> FastAPI:
         detail_text = "; ".join(error_msgs) if error_msgs else "Validation error"
 
         if is_schema_mismatch:
-            status_code = status.HTTP_422_UNPROCESSABLE_ENTITY
+            status_code = STATUS_422
             error_code = "SCHEMA_VALIDATION_ERROR"
         else:
             status_code = status.HTTP_400_BAD_REQUEST

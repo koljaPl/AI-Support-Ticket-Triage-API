@@ -7,6 +7,10 @@ from app.services.ai_service import AIService, get_ai_service
 
 router = APIRouter(prefix="/v1/tickets", tags=["Tickets"])
 
+STATUS_422 = getattr(
+    status, "HTTP_422_UNPROCESSABLE_CONTENT", 422
+)
+
 
 @router.post(
     "/analyze",
@@ -27,7 +31,7 @@ router = APIRouter(prefix="/v1/tickets", tags=["Tickets"])
             "model": ErrorResponse,
             "description": "Validation error (e.g. empty string, too long, malformed payload)",
         },
-        status.HTTP_422_UNPROCESSABLE_ENTITY: {
+        STATUS_422: {
             "model": ErrorResponse,
             "description": "Schema mismatch (e.g. missing required fields or invalid structure)",
         },
